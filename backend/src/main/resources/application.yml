@@ -1,0 +1,108 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: pulseos-backend
+  profiles:
+    active: demo # Default profile for zero-configuration viva evaluation
+  main:
+    banner-mode: console
+  jpa:
+    open-in-view: false
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: "${MAIL_PASSWORD:}"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+pulseos:
+  jwt:
+    # 256-bit Base64-encoded HMAC-SHA256 key
+    secret: "${JWT_SECRET:7J+fvdU7B4rwLPxxbxZpDocaYcCaypaMezPOJI5AlBc=}"
+    # Token validity: 86400000 ms = 24 hours (1 day)
+    expiration-ms: 86400000
+  payhere:
+    merchant-id: "${PAYHERE_MERCHANT_ID:1234567}"
+    merchant-secret: "${PAYHERE_MERCHANT_SECRET:sandbox_secret_placeholder}"
+    checkout-url: "https://sandbox.payhere.lk/pay/checkout"
+    notify-url: "${PAYHERE_NOTIFY_URL:https://pulseos.tekkeys.com/api/v1/payments/payhere/notify}"
+    return-url: "${PAYHERE_RETURN_URL:https://pulseos.tekkeys.com/billing}"
+    cancel-url: "${PAYHERE_CANCEL_URL:https://pulseos.tekkeys.com/billing}"
+    currency: "LKR"
+    sandbox: true
+  notification:
+    enabled: true
+    # Set to "smtp" for real email, "console" for dev/demo logging
+    mode: smtp
+    from-address: "noreply@pulseos.lk"
+    from-name: "PulseOS Hospital"
+
+---
+# -------------------------------------------------------------
+# DEMO PROFILE (Default): Embedded H2 with Live Web Console
+# -------------------------------------------------------------
+spring:
+  config:
+    activate:
+      on-profile: demo
+
+  datasource:
+    url: jdbc:h2:mem:pulseos_db;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+        trace: false
+
+  jpa:
+    hibernate:
+      ddl-auto: update # Automatically maps JPA entities
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: never
+
+---
+# -------------------------------------------------------------
+# MYSQL PROFILE: Production Relational Database
+# -------------------------------------------------------------
+spring:
+  config:
+    activate:
+      on-profile: mysql
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/pulseos_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Colombo
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: true
