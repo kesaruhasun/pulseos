@@ -2,7 +2,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-pulseos.tekkeys.com-10B981?style=for-the-badge&logo=google-chrome&logoColor=white)](https://pulseos.tekkeys.com)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-kesaruhasun%2Fpulseos-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/kesaruhasun/pulseos)
-[![Portfolio](https://img.shields.io/badge/Author-kesaru.me-2563EB?style=for-the-badge&logo=safari&logoColor=white)](https://kesaru.me)
+[![Portfolio](https://img.shields.io/badge/Author-kesaru.me-2563EB?style=for-the-badge&logo=safari&logoColor=white)](https://www.kesaru.me)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 **PulseOS** is an enterprise-grade, full-stack Hospital Management System (HMS) and Electronic Health Records (EHR) platform engineered to streamline clinical operations, outpatient consultations, diagnostic pathology laboratory workflows, pharmacy dispensary inventory, automated patient notifications, and billing. Designed with role-based access control (RBAC) across five specialized staff workflows and an intuitive self-service patient portal, PulseOS delivers end-to-end digital continuity from appointment booking and PayHere sandbox payment gateway checkout to electronic prescription dispatch and lab report generation.
@@ -85,7 +85,7 @@
 
 PulseOS was designed and engineered as a collaborative full-stack healthcare platform:
 
-- **[Kesaru Dhanasinghe](https://kesaru.me)** — *Project Lead • Core Architecture • Billing & Payments • PayHere Gateway Integration*
+- **[Kesaru Dhanasinghe](https://www.kesaru.me)** — *Project Lead • Core Architecture • Billing & Payments • PayHere Gateway Integration*
 - **Dilshan Somarathna** — *Patient Management • Medical Records & Intake Demographics*
 - **Kavinda Rathnayaka** — *Doctor Management • OPD Clinical Queue & Specialty Rostering*
 - **Chanul Malwatta** — *Appointment Management • Consultation Scheduling & Conflict Prevention*
@@ -129,7 +129,7 @@ Open `http://localhost:5173` to access the application.
 ## 🌐 Live Demo & Inquiries
 
 - **Live Demonstration**: [https://pulseos.tekkeys.com](https://pulseos.tekkeys.com)
-- **Contact & Inquiries**: Connect with the lead author via [kesaru.me](https://kesaru.me) or [GitHub](https://github.com/kesaruhasun).
+- **Contact & Inquiries**: Connect with the lead author via [kesaru.me](https://www.kesaru.me) or [GitHub](https://github.com/kesaruhasun).
 
 ---
 
